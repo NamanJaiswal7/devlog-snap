@@ -1,0 +1,44 @@
+name: devlog-cli
+base: core22
+version: '1.0.0'
+summary: A CLI tool for tracking daily coding progress
+description: |
+  DevLog CLI is a command-line tool built with Python and Click framework
+  that helps developers track their daily coding progress. It uses SQLite
+  for persistent storage and provides an intuitive interface for logging
+  accomplishments, challenges, and goals.
+  
+  Features:
+  - Add daily development logs with categories
+  - View logs by date range or category
+  - Export logs to various formats
+  - Search through your development history
+  - Statistics and insights about your coding habits
+
+grade: stable
+confinement: strict
+
+architectures:
+  - build-on: amd64
+  - build-on: arm64
+
+apps:
+  devlog:
+    command: bin/devlog
+    plugs:
+      - home
+      - network
+
+parts:
+  devlog-cli:
+    plugin: python
+    source: .
+    python-packages:
+      - click>=8.0.0
+      - rich>=13.0.0
+    stage-packages:
+      - python3-venv
+
+layout:
+  /usr/share/devlog:
+    bind: $SNAP/usr/share/devlog

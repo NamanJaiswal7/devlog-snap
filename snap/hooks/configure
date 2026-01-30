@@ -1,0 +1,11 @@
+#!/bin/sh
+# Snap configuration hook for DevLog CLI
+# This hook runs when snap configuration is changed
+
+# Ensure the data directory exists
+mkdir -p "$SNAP_USER_DATA"
+
+# Set default configuration if not already set
+if [ -z "$(snapctl get database-path)" ]; then
+    snapctl set database-path="$SNAP_USER_DATA/devlog.db"
+fi
